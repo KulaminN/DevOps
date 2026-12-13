@@ -5,8 +5,8 @@ pipeline {
             steps {
                 echo 'Выполнение 1 этапа: Установка зависимостей и клонирование'
                 ansiblePlaybook(
-                    playbook: 'ansible/site.yml',
-                    inventory: 'ansible/inventory/stend1/hosts',
+                    playbook: 'ansible-devops/site.yml',
+                    inventory: 'ansible-devops/inventory/stend1/hosts',
                     tags: 'install,deploy',
                     colorized: true
                 )
@@ -16,8 +16,8 @@ pipeline {
             steps {
                 echo 'Выполнение 2 этапа: Запуск Docker-контейнеров'
                 ansiblePlaybook(
-                    playbook: 'ansible/site.yml',
-                    inventory: 'ansible/inventory/stend1/hosts',
+                    playbook: 'ansible-devops/site.yml',
+                    inventory: 'ansible-devops/inventory/stend1/hosts',
                     tags: 'start',
                     colorized: true
                 )
