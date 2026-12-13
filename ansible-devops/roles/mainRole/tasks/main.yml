@@ -5,7 +5,7 @@
     name:
       - git
       - docker.io
-      - docker-compose-v2
+      - docker-compose-plugin
     state: present
     update_cache: yes
   tags: install
